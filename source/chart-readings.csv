@@ -1,0 +1,312 @@
+chart,series,date,value,unit,provenance,note
+C1,Historical weekly-equivalent TRIMP,2026-06-01,625,TRIMP,visual estimate,Date inferred from plotted point position; historical 14-day rolling total divided by 2
+C1,Historical weekly-equivalent TRIMP,2026-06-15,865,TRIMP,visual estimate,Date inferred from plotted point position; historical 14-day rolling total divided by 2
+C1,Historical weekly-equivalent TRIMP,2026-06-29,885,TRIMP,visual estimate,Date inferred from plotted point position; historical 14-day rolling total divided by 2
+C1,Historical weekly-equivalent TRIMP,2026-07-13,785,TRIMP,visual estimate,Date inferred from plotted point position; historical 14-day rolling total divided by 2
+C1,Historical weekly-equivalent TRIMP,2026-07-27,1055,TRIMP,visual estimate,Date inferred from plotted point position; historical 14-day rolling total divided by 2
+C1,Trailing 7-day TRIMP,2026-08-01,910,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-02,780,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-03,820,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-04,870,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-05,855,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-06,680,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-07,835,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-08,925,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-09,1115,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-10,1085,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-11,1210,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-12,1140,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-13,1265,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-14,1125,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-15,1065,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-16,1200,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-17,1220,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-18,1110,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-19,1115,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-20,920,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-21,1095,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-22,1225,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-23,1135,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-24,1225,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C1,Trailing 7-day TRIMP,2026-08-25,1210,TRIMP,visual estimate,Rounded to approximately 5 TRIMP
+C2,VO2max,2026-08-01,23.51,ml/kg/min,visual estimate,Point date inferred from image; endpoint value also printed in report
+C2,VO2max,2026-08-07,24.05,ml/kg/min,visual estimate,Point date inferred from image; endpoint value also printed in report
+C2,VO2max,2026-08-08,24.19,ml/kg/min,visual estimate,Point date inferred from image; endpoint value also printed in report
+C2,VO2max,2026-08-09,24.34,ml/kg/min,visual estimate,Point date inferred from image; endpoint value also printed in report
+C2,VO2max,2026-08-11,24.27,ml/kg/min,visual estimate,Point date inferred from image; endpoint value also printed in report
+C2,VO2max,2026-08-16,24.37,ml/kg/min,visual estimate,Point date inferred from image; endpoint value also printed in report
+C2,VO2max,2026-08-17,24.41,ml/kg/min,visual estimate,Point date inferred from image; endpoint value also printed in report
+C2,VO2max,2026-08-21,24.58,ml/kg/min,visual estimate,Point date inferred from image; endpoint value also printed in report
+C2,VO2max,2026-08-22,24.72,ml/kg/min,visual estimate,Point date inferred from image; endpoint value also printed in report
+C2,VO2max,2026-08-24,25.05,ml/kg/min,printed value,Point date inferred from image; endpoint value also printed in report
+C3,HRV,2026-08-01,90,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-01,50,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-02,61,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-02,45,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-03,37,ms,printed value,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-03,56,bpm,printed value,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-04,51,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-04,56,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-05,61,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-05,51,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-06,76,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-06,42,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-07,70,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-07,42,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-08,63,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-08,45,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-09,80,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-09,52,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-10,91,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-10,43,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-11,69,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-11,47,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-12,64,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-12,48,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-13,82,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-13,45,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-14,74,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-14,47,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-15,126,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,HRV,2026-08-16,54,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-16,52,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-17,76,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-17,49,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-18,66,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-18,47,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-19,77,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-19,44,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-20,65,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-20,44,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-21,68,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-21,44,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-22,89,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-22,49,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-23,62,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-23,49,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-24,96,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-24,49,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C3,HRV,2026-08-25,90,ms,visual estimate,Rounded visual estimate; 3 Aug is also printed in narrative
+C3,Resting heart rate,2026-08-25,52,bpm,visual estimate,No resting-HR marker visible on 15 Aug; do not invent it
+C4,Daily TRIMP,,,TRIMP,not recoverable as dated series,Daily bar positions are not reliably aligned to the nutrition date axis; some tops are obscured. Original image preserved; raw dated workout data required.
+C4,Daily protein,2026-08-01,123,g,visual estimate,Approximate reading of daily plotted line
+C4,Daily protein,2026-08-02,170,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-02,190,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-03,149,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-03,224,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-04,127,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-04,162,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-05,119,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-05,154,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-06,109,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-06,116,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-07,144,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-07,122,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-08,101,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-08,158,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-09,119,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-09,136,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-10,86,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-10,94.7,g/day,printed annotation,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-11,94,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-11,86.0,g/day,printed annotation,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-12,64,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-12,108,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-13,103,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-13,92.6,g/day,printed annotation,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-14,97,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-14,116,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-15,90,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-15,138,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-16,100,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-16,152,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-17,84,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-17,138,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-18,136,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-18,116,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-19,117,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-19,150,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-20,91,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-20,158,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-21,115,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-21,138,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-22,120,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-22,134,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-23,96,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-23,148,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-24,84,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-24,156,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C4,Daily protein,2026-08-25,61,g,visual estimate,Approximate reading of daily plotted line
+C4,2-day rolling carbohydrate,2026-08-25,130,g/day,visual estimate,"Values on 10, 11 and 13 Aug are printed annotations; others estimated"
+C5,Expected change from logged deficit,2026-06-01,0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown; curve obscured or no readable coloured pixel"
+C5,Expected change from logged deficit,2026-06-02,-0.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-03,-0.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-04,-0.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-05,-0.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-06,,kg change since 1 June,unreadable,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown; curve obscured or no readable coloured pixel"
+C5,Expected change from logged deficit,2026-06-07,,kg change since 1 June,unreadable,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown; curve obscured or no readable coloured pixel"
+C5,Expected change from logged deficit,2026-06-08,-0.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-09,-0.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-10,-1.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-11,-1.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-12,-1.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-13,-1.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-14,-1.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-15,,kg change since 1 June,unreadable,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown; curve obscured or no readable coloured pixel"
+C5,Expected change from logged deficit,2026-06-16,,kg change since 1 June,unreadable,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown; curve obscured or no readable coloured pixel"
+C5,Expected change from logged deficit,2026-06-17,-2.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-18,-2.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-19,-2.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-20,-2.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-21,-2.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-22,,kg change since 1 June,unreadable,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown; curve obscured or no readable coloured pixel"
+C5,Expected change from logged deficit,2026-06-23,-3.0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-24,-3.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-25,-3.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-26,-3.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-27,-3.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-28,-4.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-29,-4.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-06-30,,kg change since 1 June,unreadable,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown; curve obscured or no readable coloured pixel"
+C5,Expected change from logged deficit,2026-07-01,-4.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-02,-4.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-03,-5.0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-04,-5.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-05,-5.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-06,-5.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-07,-5.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-08,-6.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-09,-6.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-10,,kg change since 1 June,unreadable,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown; curve obscured or no readable coloured pixel"
+C5,Expected change from logged deficit,2026-07-11,-6.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-12,-6.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-13,-7.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-14,-7.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-15,-7.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-16,-7.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-17,-7.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-18,-8.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-19,-8.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-20,-8.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-21,-8.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-22,-8.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-23,-8.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-24,-9.0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-25,-9.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-26,-9.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-27,-9.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-28,-9.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-29,-10.0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-30,-10.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-07-31,-10.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-01,-10.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-02,-10.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-03,-10.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-04,-10.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-05,-11.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-06,-11.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-07,-11.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-08,-11.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-09,-11.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-10,-12.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-11,-12.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-12,-12.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-13,-12.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-14,-12.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-15,-12.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-16,-13.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-17,-13.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-18,-13.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-19,-13.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-20,-13.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-21,-14.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-22,-14.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-23,-14.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-24,-14.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Expected change from logged deficit,2026-08-25,-15.2,kg change since 1 June,printed annotation,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-01,0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-02,-0.0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-03,-0.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-04,-0.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-05,-0.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-06,-0.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-07,-0.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-08,-0.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-09,-1.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-10,-1.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-11,-1.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-12,-1.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-13,-1.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-14,-1.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-15,-1.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-16,-2.0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-17,-2.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-18,-2.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-19,-2.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-20,-2.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-21,-2.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-22,-3.0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-23,-3.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-24,-3.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-25,-3.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-26,-4.0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-27,-4.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-28,-4.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-29,-4.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-06-30,-4.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-01,-4.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-02,-4.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-03,-4.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-04,-5.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-05,-5.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-06,-5.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-07,-5.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-08,-6.0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-09,-6.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-10,-6.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-11,-6.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-12,-6.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-13,-6.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-14,-7.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-15,-7.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-16,-7.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-17,-7.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-18,-7.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-19,-7.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-20,-7.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-21,-7.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-22,-8.0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-23,-8.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-24,-8.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-25,-8.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-26,-8.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-27,-8.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-28,-8.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-29,-8.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-30,-8.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-07-31,-8.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-01,-8.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-02,-8.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-03,-8.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-04,-8.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-05,-8.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-06,-9.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-07,-9.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-08,-9.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-09,-9.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-10,-10.0,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-11,-10.2,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-12,-10.4,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-13,-10.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-14,-10.9,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-15,-11.1,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-16,-11.3,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-17,-11.5,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-18,-11.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-19,-11.6,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-20,-11.7,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-21,-11.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-22,-11.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-23,-11.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-24,-11.8,kg change since 1 June,visual estimate,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
+C5,Observed weight delta (7-day trend),2026-08-25,-11.8,kg change since 1 June,printed annotation,"Daily sample of rendered curve, not a recovered raw observation; original sampling frequency unknown"
