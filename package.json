@@ -1,0 +1,10 @@
+{
+  "name": "shift-coaching-prototype",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Self-contained Shift Coaching coaching intelligence prototype",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test tests/*.test.cjs"
+  }
+}
