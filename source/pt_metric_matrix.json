@@ -1,0 +1,2008 @@
+{
+  "_meta": {
+    "name": "PT metric matrix",
+    "version": "0.1-prototype",
+    "purpose": "Lookup data and starter rules for an LLM-assisted personal training monitor. Maps wearable, scale and nutrition data to client goals, and defines monitoring rules.",
+    "status": "Starting defaults only. Thresholds need validation by a qualified professional before use with clients. Identifiers marked (verify) need checking against current API docs.",
+    "how_to_use": [
+      "Select client goals from goals[]. Relevant metrics are those whose goal_relevance contains the goal id.",
+      "primary = review at every check-in; secondary = supporting context.",
+      "Evaluate rules[] where goals contains the client goal or '*'. Severity order: block > refer_urgent > refer > flag > adjust > info.",
+      "refer and refer_urgent outputs must go to the trainer and never be presented as diagnosis.",
+      "baseline_28d = client's rolling 28-day mean for that metric. Need 14+ days of data before baseline rules fire."
+    ],
+    "severity_levels": {
+      "info": "note in check-in",
+      "adjust": "suggest programme or nutrition change",
+      "flag": "trainer review needed",
+      "refer": "recommend GP or clinician review",
+      "refer_urgent": "stop and seek same-day medical advice",
+      "block": "do not use metric"
+    }
+  },
+  "sources": {
+    "apple_health": {
+      "devices": "Apple Watch Ultra plus iPhone",
+      "access": "HealthKit on-device only; no cloud API. Mobility metrics measured by iPhone. MyFitnessPal can write nutrition into HealthKit.",
+      "gaps": "No sets, reps or load; sleep score and training load not exposed as HealthKit types."
+    },
+    "withings": {
+      "access": "Public OAuth2 API (measure, sleep, heart endpoints).",
+      "note": "Body composition, visceral fat, segmental, vascular and nerve metrics depend on scale model."
+    },
+    "myfitnesspal": {
+      "access": "API partner-only. Fallback: read nutrition via HealthKit sync or CSV export.",
+      "note": "Self-reported; micronutrients only as complete as food entries."
+    },
+    "derived": {
+      "access": "Calculated from other metrics; see metric.derivation."
+    }
+  },
+  "categories": [
+    {
+      "id": "weight",
+      "name": "Weight"
+    },
+    {
+      "id": "muscle",
+      "name": "Muscle"
+    },
+    {
+      "id": "fitness",
+      "name": "Fitness"
+    },
+    {
+      "id": "activity",
+      "name": "Activity"
+    },
+    {
+      "id": "heart",
+      "name": "Heart and vitals"
+    },
+    {
+      "id": "recovery",
+      "name": "Recovery and sleep"
+    },
+    {
+      "id": "mobility",
+      "name": "Mobility and balance"
+    },
+    {
+      "id": "diet",
+      "name": "Diet"
+    }
+  ],
+  "goals": [
+    {
+      "id": "fat_loss",
+      "name": "Fat loss",
+      "targets": {
+        "weight_trend_7d": "-0.5 to -1.0",
+        "protein": "1.6-2.2 g/kg",
+        "steps": ">= 7000/day avg",
+        "energy_balance": "-300 to -500 kcal/day avg"
+      }
+    },
+    {
+      "id": "muscle_gain",
+      "name": "Muscle gain",
+      "targets": {
+        "weight_trend_7d": "+0.25 to +0.5",
+        "protein": "1.6-2.2 g/kg",
+        "strength_sessions": ">= 3/week",
+        "sleep_duration": ">= 7 h",
+        "energy_balance": "+200 to +300 kcal/day avg"
+      }
+    },
+    {
+      "id": "recomposition",
+      "name": "Body recomposition",
+      "targets": {
+        "weight_trend_7d": "-0.25 to +0.25",
+        "protein": "1.8-2.2 g/kg",
+        "strength_sessions": ">= 3/week",
+        "body_fat_pct": "downward over 8 weeks",
+        "muscle_mass": "stable or rising"
+      }
+    },
+    {
+      "id": "general_fitness",
+      "name": "General fitness",
+      "targets": {
+        "exercise_minutes": ">= 150/week",
+        "vo2_max": "rising or top half for age/sex",
+        "resting_hr": "stable or falling",
+        "strength_sessions": ">= 2/week"
+      }
+    },
+    {
+      "id": "endurance",
+      "name": "Endurance / event",
+      "targets": {
+        "training_load": "0.8-1.3",
+        "hr_zone_minutes": "~80% zones 1-2",
+        "carbohydrate": "scale to session volume",
+        "hrv_sdnn": "within baseline band"
+      }
+    },
+    {
+      "id": "strength_power",
+      "name": "Strength and power",
+      "targets": {
+        "strength_sessions": "3-5/week",
+        "protein": "1.6-2.2 g/kg",
+        "sleep_duration": ">= 7 h"
+      }
+    },
+    {
+      "id": "injury_rehab",
+      "name": "Injury rehab / return to training",
+      "targets": {
+        "training_load": "<= 1.2",
+        "walking_asymmetry": "falling toward baseline",
+        "session_effort": "<= prescribed RPE"
+      },
+      "requires": "clinician clearance and stated restrictions"
+    },
+    {
+      "id": "healthy_ageing",
+      "name": "Healthy ageing / older adult",
+      "targets": {
+        "walking_speed": ">= 1.0 m/s",
+        "walking_steadiness": "OK",
+        "strength_sessions": ">= 2/week",
+        "protein": "1.2-1.6 g/kg",
+        "steps": ">= 6000/day avg"
+      }
+    },
+    {
+      "id": "pre_postnatal",
+      "name": "Pre and postnatal",
+      "targets": {
+        "session_effort": "<= 6 (talk test)",
+        "exercise_minutes": "~150/week if cleared"
+      },
+      "requires": "midwife or GP clearance",
+      "contraindicated_metrics": [
+        "body_fat_pct",
+        "fat_mass",
+        "fat_free_mass",
+        "visceral_fat_index",
+        "body_water",
+        "bone_mass",
+        "muscle_mass",
+        "segmental_muscle_mass"
+      ]
+    },
+    {
+      "id": "heart_metabolic",
+      "name": "Heart and metabolic health",
+      "targets": {
+        "blood_pressure": "< 135/85 home avg",
+        "exercise_minutes": ">= 150/week",
+        "visceral_fat_index": "falling",
+        "sodium": "< 2400 mg/day"
+      },
+      "requires": "GP clearance if diagnosed condition or medication"
+    },
+    {
+      "id": "sleep_stress",
+      "name": "Sleep and stress",
+      "targets": {
+        "sleep_duration": "7-9 h",
+        "hrv_sdnn": "within or above baseline band",
+        "resting_hr": "within baseline band"
+      }
+    },
+    {
+      "id": "beginner",
+      "name": "Sedentary beginner",
+      "targets": {
+        "steps": "+1000/day vs baseline every 2 weeks",
+        "workouts": ">= 2/week",
+        "logging_consistency": ">= 5 days/week"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "body_weight",
+      "name": "Body weight",
+      "category": "weight",
+      "subcategory": "Body weight",
+      "sources": [
+        "withings",
+        "myfitnesspal",
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierBodyMass",
+        "withings_meastype": 1,
+        "myfitnesspal": "weight"
+      },
+      "unit": "kg",
+      "review_cadence": "weekly_avg",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "primary",
+        "muscle_gain": "secondary",
+        "recomposition": "secondary",
+        "endurance": "secondary",
+        "strength_power": "secondary",
+        "injury_rehab": "secondary",
+        "healthy_ageing": "secondary",
+        "pre_postnatal": "primary",
+        "heart_metabolic": "primary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Weigh at the same time in the same conditions. Review the weekly average, not single readings."
+    },
+    {
+      "id": "weight_trend_7d",
+      "name": "Weight trend (7-day avg)",
+      "category": "weight",
+      "subcategory": "Body weight",
+      "sources": [
+        "withings",
+        "derived"
+      ],
+      "source_fields": {},
+      "unit": "pct_bodyweight_per_week",
+      "review_cadence": "weekly",
+      "derivation": "(avg_7d(body_weight) - avg_7d_prev(body_weight)) / avg_7d_prev(body_weight) * 100",
+      "goal_relevance": {
+        "fat_loss": "primary",
+        "muscle_gain": "primary",
+        "recomposition": "secondary",
+        "endurance": "secondary",
+        "pre_postnatal": "primary",
+        "heart_metabolic": "secondary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Rate of change per week is the decision metric for calorie adjustments."
+    },
+    {
+      "id": "bmi",
+      "name": "BMI",
+      "category": "weight",
+      "subcategory": "BMI",
+      "sources": [
+        "withings",
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierBodyMassIndex"
+      },
+      "unit": "kg/m2",
+      "review_cadence": "monthly",
+      "derivation": "body_weight / height_m^2",
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "healthy_ageing": "secondary",
+        "pre_postnatal": "secondary",
+        "heart_metabolic": "primary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Screening only. Misclassifies muscular clients; pair with body fat %."
+    },
+    {
+      "id": "body_fat_pct",
+      "name": "Body fat %",
+      "category": "weight",
+      "subcategory": "Body composition",
+      "sources": [
+        "withings"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierBodyFatPercentage",
+        "withings_meastype": 6
+      },
+      "unit": "%",
+      "review_cadence": "fortnightly",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "primary",
+        "muscle_gain": "secondary",
+        "recomposition": "primary",
+        "general_fitness": "secondary",
+        "strength_power": "secondary",
+        "healthy_ageing": "secondary",
+        "heart_metabolic": "secondary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Bioimpedance. Trend over weeks, not days. Not for pacemaker users; avoid in pregnancy."
+    },
+    {
+      "id": "fat_mass",
+      "name": "Fat mass (kg)",
+      "category": "weight",
+      "subcategory": "Body composition",
+      "sources": [
+        "withings"
+      ],
+      "source_fields": {
+        "withings_meastype": 8
+      },
+      "unit": "kg",
+      "review_cadence": "fortnightly",
+      "derivation": "body_weight * body_fat_pct / 100 (if not supplied)",
+      "goal_relevance": {
+        "fat_loss": "primary",
+        "recomposition": "primary",
+        "heart_metabolic": "secondary"
+      },
+      "coaching_note": "Clearer than % when lean mass is also changing."
+    },
+    {
+      "id": "fat_free_mass",
+      "name": "Fat-free mass",
+      "category": "weight",
+      "subcategory": "Body composition",
+      "sources": [
+        "withings"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierLeanBodyMass",
+        "withings_meastype": 5
+      },
+      "unit": "kg",
+      "review_cadence": "fortnightly",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "muscle_gain": "primary",
+        "recomposition": "primary",
+        "strength_power": "secondary",
+        "healthy_ageing": "primary"
+      },
+      "coaching_note": "Confirms lean mass is preserved during a calorie deficit."
+    },
+    {
+      "id": "visceral_fat_index",
+      "name": "Visceral fat index",
+      "category": "weight",
+      "subcategory": "Body composition",
+      "sources": [
+        "withings"
+      ],
+      "source_fields": {
+        "withings_meastype": "170 (verify)"
+      },
+      "unit": "index",
+      "review_cadence": "monthly",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "primary",
+        "recomposition": "secondary",
+        "healthy_ageing": "secondary",
+        "heart_metabolic": "primary"
+      },
+      "coaching_note": "Withings Body Comp and Body Scan only. Strong cardiometabolic risk marker."
+    },
+    {
+      "id": "body_water",
+      "name": "Body water %",
+      "category": "weight",
+      "subcategory": "Body composition",
+      "sources": [
+        "withings"
+      ],
+      "source_fields": {
+        "withings_meastype": 77
+      },
+      "unit": "kg_or_%",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "general_fitness": "secondary",
+        "endurance": "secondary",
+        "healthy_ageing": "secondary"
+      },
+      "coaching_note": "Hydration status skews every bioimpedance reading."
+    },
+    {
+      "id": "bone_mass",
+      "name": "Bone mass",
+      "category": "weight",
+      "subcategory": "Body composition",
+      "sources": [
+        "withings"
+      ],
+      "source_fields": {
+        "withings_meastype": 88
+      },
+      "unit": "kg",
+      "review_cadence": "quarterly",
+      "derivation": null,
+      "goal_relevance": {
+        "strength_power": "secondary",
+        "injury_rehab": "secondary",
+        "healthy_ageing": "primary"
+      },
+      "coaching_note": "Estimate, not a DEXA substitute. Useful trend for older and post-menopausal clients."
+    },
+    {
+      "id": "muscle_mass",
+      "name": "Muscle mass (kg)",
+      "category": "muscle",
+      "subcategory": "Muscle mass",
+      "sources": [
+        "withings"
+      ],
+      "source_fields": {
+        "withings_meastype": 76
+      },
+      "unit": "kg",
+      "review_cadence": "monthly",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "muscle_gain": "primary",
+        "recomposition": "primary",
+        "strength_power": "primary",
+        "injury_rehab": "secondary",
+        "healthy_ageing": "primary"
+      },
+      "coaching_note": "Primary hypertrophy outcome. Changes slowly; review monthly."
+    },
+    {
+      "id": "segmental_muscle_mass",
+      "name": "Segmental muscle mass",
+      "category": "muscle",
+      "subcategory": "Muscle mass",
+      "sources": [
+        "withings"
+      ],
+      "source_fields": {
+        "withings_meastype": "175 (verify)"
+      },
+      "unit": "kg_per_segment",
+      "review_cadence": "monthly",
+      "derivation": null,
+      "goal_relevance": {
+        "muscle_gain": "secondary",
+        "strength_power": "secondary",
+        "injury_rehab": "primary",
+        "healthy_ageing": "secondary"
+      },
+      "coaching_note": "Arms, legs and trunk, left and right. Tracks muscle return after injury or immobilisation. Body Scan only."
+    },
+    {
+      "id": "strength_sessions",
+      "name": "Strength sessions",
+      "category": "muscle",
+      "subcategory": "Resistance training",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKWorkoutActivityTypeTraditionalStrengthTraining / FunctionalStrengthTraining"
+      },
+      "unit": "sessions_per_week",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "muscle_gain": "primary",
+        "recomposition": "primary",
+        "general_fitness": "secondary",
+        "strength_power": "primary",
+        "injury_rehab": "secondary",
+        "healthy_ageing": "primary",
+        "pre_postnatal": "secondary",
+        "heart_metabolic": "secondary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Watch logs frequency, duration and heart rate only. Sets, reps and load need a separate log."
+    },
+    {
+      "id": "session_effort",
+      "name": "Session effort rating",
+      "category": "muscle",
+      "subcategory": "Resistance training",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierWorkoutEffortScore"
+      },
+      "unit": "rpe_1_10",
+      "review_cadence": "per_session",
+      "derivation": null,
+      "goal_relevance": {
+        "muscle_gain": "secondary",
+        "endurance": "secondary",
+        "strength_power": "secondary",
+        "injury_rehab": "secondary",
+        "pre_postnatal": "primary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "1 to 10 effort score. Key intensity control in pregnancy and early rehab."
+    },
+    {
+      "id": "vo2_max",
+      "name": "VO2 max",
+      "category": "fitness",
+      "subcategory": "Cardio fitness",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierVO2Max",
+        "withings_meastype": "123 (verify)"
+      },
+      "unit": "ml/kg/min",
+      "review_cadence": "monthly",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "general_fitness": "primary",
+        "endurance": "primary",
+        "injury_rehab": "secondary",
+        "healthy_ageing": "secondary",
+        "heart_metabolic": "primary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Needs outdoor walks, runs or hikes to estimate. Strongest single predictor of long-term health."
+    },
+    {
+      "id": "hr_recovery_1min",
+      "name": "Heart rate recovery",
+      "category": "fitness",
+      "subcategory": "Cardio fitness",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierHeartRateRecoveryOneMinute"
+      },
+      "unit": "bpm",
+      "review_cadence": "per_session",
+      "derivation": null,
+      "goal_relevance": {
+        "general_fitness": "primary",
+        "endurance": "secondary",
+        "injury_rehab": "secondary",
+        "heart_metabolic": "secondary"
+      },
+      "coaching_note": "Drop in heart rate one minute after exercise. Faster recovery means improving fitness."
+    },
+    {
+      "id": "workouts",
+      "name": "Workouts (type, frequency, duration)",
+      "category": "fitness",
+      "subcategory": "Training",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKWorkoutType",
+        "myfitnesspal": "exercise_entries"
+      },
+      "unit": "sessions_and_minutes",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "muscle_gain": "secondary",
+        "recomposition": "secondary",
+        "general_fitness": "primary",
+        "endurance": "primary",
+        "strength_power": "secondary",
+        "injury_rehab": "secondary",
+        "healthy_ageing": "secondary",
+        "pre_postnatal": "secondary",
+        "heart_metabolic": "secondary",
+        "beginner": "primary"
+      },
+      "coaching_note": "Adherence baseline for every client."
+    },
+    {
+      "id": "training_load",
+      "name": "Training load",
+      "category": "fitness",
+      "subcategory": "Training",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {},
+      "unit": "acute_chronic_ratio",
+      "review_cadence": "daily",
+      "derivation": "sum_7d(session_effort * duration_min) / (sum_28d(session_effort * duration_min) / 4)",
+      "goal_relevance": {
+        "general_fitness": "secondary",
+        "endurance": "primary",
+        "strength_power": "secondary",
+        "injury_rehab": "primary",
+        "sleep_stress": "secondary"
+      },
+      "coaching_note": "Compares 7-day effort to the 28-day norm. Flags spikes that raise injury risk."
+    },
+    {
+      "id": "hr_zone_minutes",
+      "name": "Heart rate zones",
+      "category": "fitness",
+      "subcategory": "Training",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierHeartRate (derive zones)"
+      },
+      "unit": "minutes_per_zone",
+      "review_cadence": "weekly",
+      "derivation": "bucket workout heart_rate samples into 5 zones using client max_hr or HRR",
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "general_fitness": "primary",
+        "endurance": "primary",
+        "pre_postnatal": "secondary",
+        "heart_metabolic": "secondary"
+      },
+      "coaching_note": "Zone 2 time builds aerobic base; zones 4 and 5 for intervals."
+    },
+    {
+      "id": "pace_distance",
+      "name": "Pace and distance",
+      "category": "fitness",
+      "subcategory": "Running, cycling, swimming",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierRunningSpeed / DistanceWalkingRunning"
+      },
+      "unit": "min/km_and_km",
+      "review_cadence": "per_session",
+      "derivation": null,
+      "goal_relevance": {
+        "general_fitness": "secondary",
+        "endurance": "primary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Progression marker for runners and walkers."
+    },
+    {
+      "id": "running_power",
+      "name": "Running power",
+      "category": "fitness",
+      "subcategory": "Running, cycling, swimming",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierRunningPower"
+      },
+      "unit": "W",
+      "review_cadence": "per_session",
+      "derivation": null,
+      "goal_relevance": {
+        "endurance": "primary"
+      },
+      "coaching_note": "Measured natively on Watch. More stable than pace on hills and in wind."
+    },
+    {
+      "id": "running_form",
+      "name": "Running form",
+      "category": "fitness",
+      "subcategory": "Running, cycling, swimming",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierRunningStrideLength / RunningGroundContactTime / RunningVerticalOscillation"
+      },
+      "unit": "cm_ms_cm",
+      "review_cadence": "per_session",
+      "derivation": null,
+      "goal_relevance": {
+        "endurance": "secondary",
+        "injury_rehab": "secondary"
+      },
+      "coaching_note": "Stride length, ground contact time, vertical oscillation. Spots gait changes on return from lower-limb injury."
+    },
+    {
+      "id": "cycling_power_cadence",
+      "name": "Cycling power and cadence",
+      "category": "fitness",
+      "subcategory": "Running, cycling, swimming",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierCyclingPower / CyclingCadence"
+      },
+      "unit": "W_and_rpm",
+      "review_cadence": "per_session",
+      "derivation": null,
+      "goal_relevance": {
+        "endurance": "secondary"
+      },
+      "coaching_note": "Needs a paired Bluetooth power meter or cadence sensor."
+    },
+    {
+      "id": "swim_distance_strokes",
+      "name": "Swim distance and strokes",
+      "category": "fitness",
+      "subcategory": "Running, cycling, swimming",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierDistanceSwimming / SwimmingStrokeCount"
+      },
+      "unit": "m_and_count",
+      "review_cadence": "per_session",
+      "derivation": null,
+      "goal_relevance": {
+        "endurance": "secondary",
+        "injury_rehab": "secondary",
+        "healthy_ageing": "secondary",
+        "pre_postnatal": "secondary"
+      },
+      "coaching_note": "Low-impact option for joint issues and pregnancy."
+    },
+    {
+      "id": "steps",
+      "name": "Steps",
+      "category": "activity",
+      "subcategory": "Daily movement",
+      "sources": [
+        "apple_health",
+        "withings"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierStepCount"
+      },
+      "unit": "count_per_day",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "primary",
+        "general_fitness": "secondary",
+        "injury_rehab": "secondary",
+        "healthy_ageing": "primary",
+        "pre_postnatal": "secondary",
+        "heart_metabolic": "primary",
+        "sleep_stress": "secondary",
+        "beginner": "primary"
+      },
+      "coaching_note": "Simplest lever for non-exercise activity. Set weekly average targets."
+    },
+    {
+      "id": "active_energy",
+      "name": "Active energy",
+      "category": "activity",
+      "subcategory": "Daily movement",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierActiveEnergyBurned"
+      },
+      "unit": "kcal",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "primary",
+        "muscle_gain": "secondary",
+        "recomposition": "secondary",
+        "general_fitness": "secondary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Wearables overestimate burn. Use the trend, not the absolute figure."
+    },
+    {
+      "id": "resting_energy",
+      "name": "Resting energy",
+      "category": "activity",
+      "subcategory": "Daily movement",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierBasalEnergyBurned"
+      },
+      "unit": "kcal",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "muscle_gain": "secondary",
+        "recomposition": "secondary"
+      },
+      "coaching_note": "Estimate. Add to active energy for total daily expenditure."
+    },
+    {
+      "id": "exercise_minutes",
+      "name": "Exercise minutes",
+      "category": "activity",
+      "subcategory": "Daily movement",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierAppleExerciseTime"
+      },
+      "unit": "minutes",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "general_fitness": "primary",
+        "healthy_ageing": "secondary",
+        "pre_postnatal": "secondary",
+        "heart_metabolic": "primary",
+        "sleep_stress": "secondary",
+        "beginner": "primary"
+      },
+      "coaching_note": "Maps to the 150 minutes a week moderate activity guideline."
+    },
+    {
+      "id": "stand_hours",
+      "name": "Stand hours",
+      "category": "activity",
+      "subcategory": "Daily movement",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKCategoryTypeIdentifierAppleStandHour"
+      },
+      "unit": "hours_per_day",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "healthy_ageing": "secondary",
+        "heart_metabolic": "secondary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Breaks up sedentary time for desk-based clients."
+    },
+    {
+      "id": "flights_climbed",
+      "name": "Flights climbed",
+      "category": "activity",
+      "subcategory": "Daily movement",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierFlightsClimbed"
+      },
+      "unit": "count",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "healthy_ageing": "secondary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Functional capacity proxy."
+    },
+    {
+      "id": "resting_hr",
+      "name": "Resting heart rate",
+      "category": "heart",
+      "subcategory": "Heart rate",
+      "sources": [
+        "apple_health",
+        "withings"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierRestingHeartRate",
+        "withings_meastype": 11
+      },
+      "unit": "bpm",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "general_fitness": "primary",
+        "endurance": "primary",
+        "healthy_ageing": "secondary",
+        "pre_postnatal": "secondary",
+        "heart_metabolic": "primary",
+        "sleep_stress": "primary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Falling trend tracks fitness. A sudden rise of 5+ bpm suggests fatigue or illness."
+    },
+    {
+      "id": "hrv_sdnn",
+      "name": "Heart rate variability",
+      "category": "heart",
+      "subcategory": "Heart rate",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierHeartRateVariabilitySDNN"
+      },
+      "unit": "ms",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "general_fitness": "secondary",
+        "endurance": "primary",
+        "strength_power": "secondary",
+        "injury_rehab": "secondary",
+        "sleep_stress": "primary"
+      },
+      "coaching_note": "Compare only to the client's own baseline. Apple reports SDNN."
+    },
+    {
+      "id": "walking_hr_avg",
+      "name": "Walking heart rate average",
+      "category": "heart",
+      "subcategory": "Heart rate",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierWalkingHeartRateAverage"
+      },
+      "unit": "bpm",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "general_fitness": "secondary",
+        "healthy_ageing": "secondary",
+        "heart_metabolic": "secondary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Lower at the same pace means improving fitness."
+    },
+    {
+      "id": "blood_pressure",
+      "name": "Blood pressure",
+      "category": "heart",
+      "subcategory": "Blood pressure and cardiac",
+      "sources": [
+        "withings"
+      ],
+      "source_fields": {
+        "healthkit": "HKCorrelationTypeIdentifierBloodPressure",
+        "withings_meastype": "9 (dia) / 10 (sys)"
+      },
+      "unit": "mmHg",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "healthy_ageing": "primary",
+        "pre_postnatal": "primary",
+        "heart_metabolic": "primary",
+        "sleep_stress": "secondary"
+      },
+      "coaching_note": "Withings cuff gives readings. Apple Watch gives hypertension notifications only. Refer if persistently high."
+    },
+    {
+      "id": "ecg_afib",
+      "name": "ECG and AFib alerts",
+      "category": "heart",
+      "subcategory": "Blood pressure and cardiac",
+      "sources": [
+        "apple_health",
+        "withings"
+      ],
+      "source_fields": {
+        "healthkit": "HKElectrocardiogramType / HKCategoryTypeIdentifierIrregularHeartRhythmEvent"
+      },
+      "unit": "classification",
+      "review_cadence": "event",
+      "derivation": null,
+      "goal_relevance": {
+        "healthy_ageing": "secondary",
+        "heart_metabolic": "secondary"
+      },
+      "coaching_note": "Screening flag only. Any alert means refer to a GP."
+    },
+    {
+      "id": "pulse_wave_velocity",
+      "name": "Vascular age (pulse wave velocity)",
+      "category": "heart",
+      "subcategory": "Blood pressure and cardiac",
+      "sources": [
+        "withings"
+      ],
+      "source_fields": {
+        "withings_meastype": "91 (PWV) / 155 vascular age (verify)"
+      },
+      "unit": "m/s",
+      "review_cadence": "monthly",
+      "derivation": null,
+      "goal_relevance": {
+        "healthy_ageing": "secondary",
+        "heart_metabolic": "primary"
+      },
+      "coaching_note": "Withings Body Cardio and Body Scan only."
+    },
+    {
+      "id": "nerve_health_score",
+      "name": "Nerve health score",
+      "category": "heart",
+      "subcategory": "Blood pressure and cardiac",
+      "sources": [
+        "withings"
+      ],
+      "source_fields": {
+        "withings_meastype": "167 (verify)"
+      },
+      "unit": "score",
+      "review_cadence": "quarterly",
+      "derivation": null,
+      "goal_relevance": {
+        "healthy_ageing": "secondary",
+        "heart_metabolic": "secondary"
+      },
+      "coaching_note": "Foot sweat-gland response. Relevant for clients with diabetes. Body Scan only."
+    },
+    {
+      "id": "spo2",
+      "name": "Blood oxygen",
+      "category": "heart",
+      "subcategory": "Oxygen and breathing",
+      "sources": [
+        "apple_health",
+        "withings"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierOxygenSaturation",
+        "withings_meastype": 54
+      },
+      "unit": "%",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "endurance": "secondary",
+        "healthy_ageing": "secondary",
+        "sleep_stress": "secondary"
+      },
+      "coaching_note": "Useful for altitude training. Not diagnostic."
+    },
+    {
+      "id": "respiratory_rate",
+      "name": "Respiratory rate",
+      "category": "heart",
+      "subcategory": "Oxygen and breathing",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierRespiratoryRate"
+      },
+      "unit": "breaths/min",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "endurance": "secondary",
+        "sleep_stress": "secondary"
+      },
+      "coaching_note": "Overnight rise can signal illness or overreaching."
+    },
+    {
+      "id": "sleep_duration",
+      "name": "Sleep duration",
+      "category": "recovery",
+      "subcategory": "Sleep",
+      "sources": [
+        "apple_health",
+        "withings"
+      ],
+      "source_fields": {
+        "healthkit": "HKCategoryTypeIdentifierSleepAnalysis",
+        "withings_meastype": "sleep API"
+      },
+      "unit": "hours",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "muscle_gain": "primary",
+        "recomposition": "secondary",
+        "general_fitness": "secondary",
+        "endurance": "secondary",
+        "strength_power": "secondary",
+        "injury_rehab": "secondary",
+        "healthy_ageing": "secondary",
+        "pre_postnatal": "secondary",
+        "heart_metabolic": "secondary",
+        "sleep_stress": "primary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Under 7 hours blunts muscle gain and raises appetite."
+    },
+    {
+      "id": "sleep_stages",
+      "name": "Sleep stages",
+      "category": "recovery",
+      "subcategory": "Sleep",
+      "sources": [
+        "apple_health",
+        "withings"
+      ],
+      "source_fields": {
+        "healthkit": "HKCategoryTypeIdentifierSleepAnalysis",
+        "withings_meastype": "sleep API"
+      },
+      "unit": "minutes_per_stage",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "endurance": "secondary",
+        "sleep_stress": "primary"
+      },
+      "coaching_note": "Deep and REM proportions. Look at weekly patterns."
+    },
+    {
+      "id": "sleep_score",
+      "name": "Sleep score",
+      "category": "recovery",
+      "subcategory": "Sleep",
+      "sources": [
+        "apple_health",
+        "withings"
+      ],
+      "source_fields": {
+        "withings_meastype": "sleep API"
+      },
+      "unit": "0_100",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "general_fitness": "secondary",
+        "sleep_stress": "primary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Apple and Withings score differently. Don't compare across devices."
+    },
+    {
+      "id": "breathing_disturbances",
+      "name": "Breathing disturbances",
+      "category": "recovery",
+      "subcategory": "Sleep",
+      "sources": [
+        "apple_health",
+        "withings"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierAppleSleepingBreathingDisturbances",
+        "withings_meastype": "sleep API (AHI, Sleep Analyzer)"
+      },
+      "unit": "events_per_hour",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "healthy_ageing": "secondary",
+        "heart_metabolic": "primary",
+        "sleep_stress": "primary"
+      },
+      "coaching_note": "Elevated readings suggest possible sleep apnoea. Refer."
+    },
+    {
+      "id": "overnight_vitals",
+      "name": "Overnight vitals",
+      "category": "recovery",
+      "subcategory": "Readiness",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {},
+      "unit": "outlier_count",
+      "review_cadence": "daily",
+      "derivation": "count of resting_hr, hrv_sdnn, respiratory_rate, spo2, wrist_temp_deviation outside client 28-day baseline band",
+      "goal_relevance": {
+        "endurance": "secondary",
+        "strength_power": "secondary",
+        "sleep_stress": "secondary"
+      },
+      "coaching_note": "Vitals app flags when 2+ overnight metrics are out of range. Use to adjust that day's session."
+    },
+    {
+      "id": "wrist_temp_deviation",
+      "name": "Wrist temperature",
+      "category": "recovery",
+      "subcategory": "Readiness",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierAppleSleepingWristTemperature"
+      },
+      "unit": "degC_vs_baseline",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "pre_postnatal": "secondary",
+        "sleep_stress": "secondary"
+      },
+      "coaching_note": "Overnight deviation. Flags illness and informs cycle tracking."
+    },
+    {
+      "id": "cycle_phase",
+      "name": "Cycle tracking",
+      "category": "recovery",
+      "subcategory": "Cycle and hormones",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKCategoryTypeIdentifierMenstrualFlow"
+      },
+      "unit": "phase",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "general_fitness": "secondary",
+        "endurance": "secondary",
+        "strength_power": "secondary",
+        "pre_postnatal": "secondary",
+        "sleep_stress": "secondary"
+      },
+      "coaching_note": "Logged in Apple Health. Informs training and nutrition around cycle phase and perimenopause."
+    },
+    {
+      "id": "walking_speed",
+      "name": "Walking speed",
+      "category": "mobility",
+      "subcategory": "Walking",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierWalkingSpeed"
+      },
+      "unit": "m/s",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "injury_rehab": "primary",
+        "healthy_ageing": "primary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Measured by the iPhone while walking. Strong healthy-ageing marker."
+    },
+    {
+      "id": "walking_steadiness",
+      "name": "Walking steadiness",
+      "category": "mobility",
+      "subcategory": "Walking",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierAppleWalkingSteadiness"
+      },
+      "unit": "%_ok_low_very_low",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "injury_rehab": "secondary",
+        "healthy_ageing": "primary"
+      },
+      "coaching_note": "Falls-risk rating from iPhone: OK, low or very low."
+    },
+    {
+      "id": "walking_asymmetry",
+      "name": "Walking asymmetry",
+      "category": "mobility",
+      "subcategory": "Walking",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierWalkingAsymmetryPercentage"
+      },
+      "unit": "%",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "injury_rehab": "primary",
+        "healthy_ageing": "secondary"
+      },
+      "coaching_note": "Flags limping after lower-limb injury."
+    },
+    {
+      "id": "double_support",
+      "name": "Double support time",
+      "category": "mobility",
+      "subcategory": "Walking",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierWalkingDoubleSupportPercentage"
+      },
+      "unit": "%",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "injury_rehab": "secondary",
+        "healthy_ageing": "secondary"
+      },
+      "coaching_note": "Time with both feet on the ground. Rises as balance declines."
+    },
+    {
+      "id": "step_length",
+      "name": "Step length",
+      "category": "mobility",
+      "subcategory": "Walking",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierWalkingStepLength"
+      },
+      "unit": "cm",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "injury_rehab": "secondary",
+        "healthy_ageing": "secondary"
+      },
+      "coaching_note": "Shortening step length can signal pain or falls risk."
+    },
+    {
+      "id": "six_min_walk",
+      "name": "Six-minute walk distance",
+      "category": "mobility",
+      "subcategory": "Functional capacity",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierSixMinuteWalkTestDistance"
+      },
+      "unit": "m",
+      "review_cadence": "monthly",
+      "derivation": null,
+      "goal_relevance": {
+        "injury_rehab": "primary",
+        "healthy_ageing": "primary",
+        "heart_metabolic": "secondary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Validated functional test, estimated passively by the Watch."
+    },
+    {
+      "id": "stair_speed",
+      "name": "Stair speed",
+      "category": "mobility",
+      "subcategory": "Functional capacity",
+      "sources": [
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierStairAscentSpeed / StairDescentSpeed"
+      },
+      "unit": "m/s",
+      "review_cadence": "monthly",
+      "derivation": null,
+      "goal_relevance": {
+        "injury_rehab": "secondary",
+        "healthy_ageing": "secondary"
+      },
+      "coaching_note": "Up and down speed from iPhone."
+    },
+    {
+      "id": "calories_in",
+      "name": "Calories consumed",
+      "category": "diet",
+      "subcategory": "Energy",
+      "sources": [
+        "myfitnesspal"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierDietaryEnergyConsumed",
+        "myfitnesspal": "calories"
+      },
+      "unit": "kcal",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "primary",
+        "muscle_gain": "primary",
+        "recomposition": "primary",
+        "endurance": "secondary",
+        "pre_postnatal": "secondary",
+        "heart_metabolic": "secondary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Self-reported. Under-logging of 20 to 30% is common."
+    },
+    {
+      "id": "energy_balance",
+      "name": "Energy balance",
+      "category": "diet",
+      "subcategory": "Energy",
+      "sources": [
+        "myfitnesspal",
+        "apple_health",
+        "derived"
+      ],
+      "source_fields": {},
+      "unit": "kcal",
+      "review_cadence": "weekly_avg",
+      "derivation": "calories_in - (active_energy + resting_energy)",
+      "goal_relevance": {
+        "fat_loss": "primary",
+        "muscle_gain": "primary",
+        "recomposition": "primary",
+        "endurance": "secondary"
+      },
+      "coaching_note": "Intake minus total expenditure. The weight trend overrules it when they disagree."
+    },
+    {
+      "id": "protein",
+      "name": "Protein",
+      "category": "diet",
+      "subcategory": "Macronutrients",
+      "sources": [
+        "myfitnesspal"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierDietaryProtein",
+        "myfitnesspal": "protein"
+      },
+      "unit": "g_and_g_per_kg",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "primary",
+        "muscle_gain": "primary",
+        "recomposition": "primary",
+        "endurance": "secondary",
+        "strength_power": "primary",
+        "injury_rehab": "secondary",
+        "healthy_ageing": "primary",
+        "pre_postnatal": "secondary"
+      },
+      "coaching_note": "Set targets in grams per kg bodyweight, not % of calories."
+    },
+    {
+      "id": "carbohydrate",
+      "name": "Carbohydrate",
+      "category": "diet",
+      "subcategory": "Macronutrients",
+      "sources": [
+        "myfitnesspal"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierDietaryCarbohydrates",
+        "myfitnesspal": "carbohydrates"
+      },
+      "unit": "g",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "general_fitness": "secondary",
+        "endurance": "primary",
+        "heart_metabolic": "secondary"
+      },
+      "coaching_note": "Fuel for endurance and high-intensity work."
+    },
+    {
+      "id": "dietary_fat",
+      "name": "Fat",
+      "category": "diet",
+      "subcategory": "Macronutrients",
+      "sources": [
+        "myfitnesspal"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierDietaryFatTotal",
+        "myfitnesspal": "fat"
+      },
+      "unit": "g",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "heart_metabolic": "secondary"
+      },
+      "coaching_note": "Watch saturated fat for heart and metabolic clients."
+    },
+    {
+      "id": "fibre",
+      "name": "Fibre",
+      "category": "diet",
+      "subcategory": "Macronutrients",
+      "sources": [
+        "myfitnesspal"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierDietaryFiber",
+        "myfitnesspal": "fiber"
+      },
+      "unit": "g",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "healthy_ageing": "secondary",
+        "heart_metabolic": "secondary"
+      },
+      "coaching_note": "Satiety in a deficit; gut and heart health."
+    },
+    {
+      "id": "sugar",
+      "name": "Sugar",
+      "category": "diet",
+      "subcategory": "Macronutrients",
+      "sources": [
+        "myfitnesspal"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierDietarySugar",
+        "myfitnesspal": "sugar"
+      },
+      "unit": "g",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "heart_metabolic": "primary"
+      },
+      "coaching_note": "Priority for blood sugar and metabolic clients."
+    },
+    {
+      "id": "sodium",
+      "name": "Sodium",
+      "category": "diet",
+      "subcategory": "Micronutrients and hydration",
+      "sources": [
+        "myfitnesspal"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierDietarySodium",
+        "myfitnesspal": "sodium"
+      },
+      "unit": "mg",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "endurance": "secondary",
+        "heart_metabolic": "primary"
+      },
+      "coaching_note": "Relevant for blood pressure clients and heavy sweaters."
+    },
+    {
+      "id": "micronutrients",
+      "name": "Iron, calcium, vitamin D",
+      "category": "diet",
+      "subcategory": "Micronutrients and hydration",
+      "sources": [
+        "myfitnesspal"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierDietaryIron / DietaryCalcium / DietaryVitaminD",
+        "myfitnesspal": "iron, calcium, vitamin_d"
+      },
+      "unit": "mg_mcg",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "endurance": "secondary",
+        "injury_rehab": "secondary",
+        "healthy_ageing": "secondary",
+        "pre_postnatal": "primary"
+      },
+      "coaching_note": "Only reliable when food entries carry full nutrient data."
+    },
+    {
+      "id": "water_intake",
+      "name": "Water intake",
+      "category": "diet",
+      "subcategory": "Micronutrients and hydration",
+      "sources": [
+        "myfitnesspal",
+        "apple_health"
+      ],
+      "source_fields": {
+        "healthkit": "HKQuantityTypeIdentifierDietaryWater",
+        "myfitnesspal": "water"
+      },
+      "unit": "ml",
+      "review_cadence": "daily",
+      "derivation": null,
+      "goal_relevance": {
+        "general_fitness": "secondary",
+        "endurance": "primary",
+        "healthy_ageing": "secondary",
+        "pre_postnatal": "secondary"
+      },
+      "coaching_note": "Logged manually. Pair with body water % from Withings."
+    },
+    {
+      "id": "logging_consistency",
+      "name": "Logging consistency and meal timing",
+      "category": "diet",
+      "subcategory": "Habits",
+      "sources": [
+        "myfitnesspal"
+      ],
+      "source_fields": {
+        "myfitnesspal": "diary_entries"
+      },
+      "unit": "days_logged_per_week",
+      "review_cadence": "weekly",
+      "derivation": null,
+      "goal_relevance": {
+        "fat_loss": "secondary",
+        "muscle_gain": "secondary",
+        "recomposition": "secondary",
+        "endurance": "secondary",
+        "beginner": "secondary"
+      },
+      "coaching_note": "Days logged per week is itself an adherence metric. Timing matters for fuelling around sessions."
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "metric": "weight_trend_7d",
+      "condition": "value < -1.0 for 2 consecutive weeks",
+      "goals": [
+        "fat_loss",
+        "recomposition"
+      ],
+      "severity": "adjust",
+      "action": "Loss too fast. Raise intake 100-200 kcal/day; check protein and strength sessions to protect lean mass."
+    },
+    {
+      "id": "R02",
+      "metric": "weight_trend_7d",
+      "condition": "value > -0.25 for 3 consecutive weeks",
+      "goals": [
+        "fat_loss"
+      ],
+      "severity": "adjust",
+      "action": "Stalled. Check logging_consistency first, then reduce intake 100-200 kcal/day or add steps."
+    },
+    {
+      "id": "R03",
+      "metric": "weight_trend_7d",
+      "condition": "value < 0.1 for 3 consecutive weeks",
+      "goals": [
+        "muscle_gain"
+      ],
+      "severity": "adjust",
+      "action": "Not gaining. Increase intake 150-250 kcal/day."
+    },
+    {
+      "id": "R04",
+      "metric": "weight_trend_7d",
+      "condition": "value > 0.75 for 3 consecutive weeks",
+      "goals": [
+        "muscle_gain"
+      ],
+      "severity": "adjust",
+      "action": "Gaining too fast; likely excess fat. Reduce surplus."
+    },
+    {
+      "id": "R05",
+      "metric": "fat_free_mass",
+      "condition": "falls > 2% over 4 weeks while weight_trend_7d < 0",
+      "goals": [
+        "fat_loss",
+        "recomposition",
+        "healthy_ageing"
+      ],
+      "severity": "flag",
+      "action": "Lean mass loss. Increase protein and strength volume; reduce deficit."
+    },
+    {
+      "id": "R06",
+      "metric": "protein",
+      "condition": "7-day avg < goal target lower bound",
+      "goals": [
+        "fat_loss",
+        "muscle_gain",
+        "recomposition",
+        "strength_power",
+        "healthy_ageing"
+      ],
+      "severity": "adjust",
+      "action": "Protein below target. Suggest protein at each meal."
+    },
+    {
+      "id": "R07",
+      "metric": "logging_consistency",
+      "condition": "< 4 days/week",
+      "goals": [
+        "fat_loss",
+        "muscle_gain",
+        "recomposition",
+        "beginner"
+      ],
+      "severity": "info",
+      "action": "Nutrition data unreliable. Do not adjust calories on this week's data."
+    },
+    {
+      "id": "R08",
+      "metric": "resting_hr",
+      "condition": "> baseline_28d + 5 bpm for 3+ days",
+      "goals": [
+        "*"
+      ],
+      "severity": "adjust",
+      "action": "Possible fatigue, illness or overreaching. Reduce intensity; check sleep."
+    },
+    {
+      "id": "R09",
+      "metric": "hrv_sdnn",
+      "condition": "< baseline_28d - 1 SD for 3+ days",
+      "goals": [
+        "*"
+      ],
+      "severity": "adjust",
+      "action": "Reduced recovery. Swap high-intensity sessions for low-intensity or rest."
+    },
+    {
+      "id": "R10",
+      "metric": "overnight_vitals",
+      "condition": "outlier_count >= 2",
+      "goals": [
+        "*"
+      ],
+      "severity": "adjust",
+      "action": "Readiness low today. Deload today's session."
+    },
+    {
+      "id": "R11",
+      "metric": "training_load",
+      "condition": "acute_chronic_ratio > 1.5",
+      "goals": [
+        "*"
+      ],
+      "severity": "flag",
+      "action": "Load spike, higher injury risk. Reduce next week's volume."
+    },
+    {
+      "id": "R12",
+      "metric": "training_load",
+      "condition": "acute_chronic_ratio > 1.2",
+      "goals": [
+        "injury_rehab"
+      ],
+      "severity": "flag",
+      "action": "Rehab load progressing too fast. Hold progression."
+    },
+    {
+      "id": "R13",
+      "metric": "sleep_duration",
+      "condition": "7-day avg < 6.5 h",
+      "goals": [
+        "*"
+      ],
+      "severity": "flag",
+      "action": "Short sleep. Prioritise sleep; limit intensity progression."
+    },
+    {
+      "id": "R14",
+      "metric": "exercise_minutes",
+      "condition": "7-day total < 150",
+      "goals": [
+        "general_fitness",
+        "heart_metabolic",
+        "healthy_ageing",
+        "beginner"
+      ],
+      "severity": "info",
+      "action": "Below activity guideline."
+    },
+    {
+      "id": "R15",
+      "metric": "steps",
+      "condition": "7-day avg falls > 20% vs prior 4 weeks",
+      "goals": [
+        "*"
+      ],
+      "severity": "info",
+      "action": "Activity drop. Check for barriers, injury or motivation."
+    },
+    {
+      "id": "R16",
+      "metric": "vo2_max",
+      "condition": "falls > 3 ml/kg/min over 8 weeks",
+      "goals": [
+        "general_fitness",
+        "endurance",
+        "heart_metabolic"
+      ],
+      "severity": "flag",
+      "action": "Aerobic fitness declining. Review training and adherence."
+    },
+    {
+      "id": "R17",
+      "metric": "blood_pressure",
+      "condition": "home avg >= 135/85 over 7 days",
+      "goals": [
+        "*"
+      ],
+      "severity": "refer",
+      "action": "Raised blood pressure. Recommend GP review. Avoid maximal lifts and breath-holding until cleared."
+    },
+    {
+      "id": "R18",
+      "metric": "blood_pressure",
+      "condition": "any reading >= 180/110",
+      "goals": [
+        "*"
+      ],
+      "severity": "refer_urgent",
+      "action": "Stop exercise. Advise same-day medical advice."
+    },
+    {
+      "id": "R19",
+      "metric": "blood_pressure",
+      "condition": "any reading >= 140/90",
+      "goals": [
+        "pre_postnatal"
+      ],
+      "severity": "refer_urgent",
+      "action": "Possible pre-eclampsia risk. Contact midwife or GP same day."
+    },
+    {
+      "id": "R20",
+      "metric": "ecg_afib",
+      "condition": "any alert or non-sinus classification",
+      "goals": [
+        "*"
+      ],
+      "severity": "refer",
+      "action": "Refer to GP. Do not interpret."
+    },
+    {
+      "id": "R21",
+      "metric": "breathing_disturbances",
+      "condition": "elevated classification or AHI >= 15",
+      "goals": [
+        "*"
+      ],
+      "severity": "refer",
+      "action": "Possible sleep apnoea. Refer to GP."
+    },
+    {
+      "id": "R22",
+      "metric": "walking_steadiness",
+      "condition": "low or very_low",
+      "goals": [
+        "*"
+      ],
+      "severity": "refer",
+      "action": "Falls risk. Add balance and strength work; recommend GP or physio review if very low."
+    },
+    {
+      "id": "R23",
+      "metric": "walking_asymmetry",
+      "condition": "> 10% sustained 2 weeks",
+      "goals": [
+        "injury_rehab",
+        "healthy_ageing"
+      ],
+      "severity": "flag",
+      "action": "Gait asymmetry. Review lower-limb loading; liaise with physio."
+    },
+    {
+      "id": "R24",
+      "metric": "walking_speed",
+      "condition": "< 0.8 m/s",
+      "goals": [
+        "healthy_ageing"
+      ],
+      "severity": "flag",
+      "action": "Low walking speed; functional decline marker. Prioritise lower-body strength."
+    },
+    {
+      "id": "R25",
+      "metric": "spo2",
+      "condition": "resting < 92%",
+      "goals": [
+        "*"
+      ],
+      "severity": "refer",
+      "action": "Low oxygen saturation. Advise medical review."
+    },
+    {
+      "id": "R26",
+      "metric": "wrist_temp_deviation",
+      "condition": "> +0.5 degC for 2+ nights",
+      "goals": [
+        "*"
+      ],
+      "severity": "adjust",
+      "action": "Possible illness. Reduce intensity."
+    },
+    {
+      "id": "R27",
+      "metric": "session_effort",
+      "condition": "> 6",
+      "goals": [
+        "pre_postnatal"
+      ],
+      "severity": "flag",
+      "action": "Intensity above talk-test limit in pregnancy."
+    },
+    {
+      "id": "R28",
+      "metric": "body_fat_pct",
+      "condition": "any",
+      "goals": [
+        "pre_postnatal"
+      ],
+      "severity": "block",
+      "action": "Do not use bioimpedance metrics in pregnancy. Ignore these readings."
+    },
+    {
+      "id": "R29",
+      "metric": "calories_in",
+      "condition": "7-day avg < resting_energy",
+      "goals": [
+        "*"
+      ],
+      "severity": "flag",
+      "action": "Intake below resting energy. Risk of under-fuelling; review with client, refer to dietitian if persistent."
+    },
+    {
+      "id": "R30",
+      "metric": "sodium",
+      "condition": "7-day avg > 2400 mg",
+      "goals": [
+        "heart_metabolic"
+      ],
+      "severity": "info",
+      "action": "Sodium above target."
+    }
+  ],
+  "contraindications": [
+    {
+      "condition": "pacemaker or implanted electronic device",
+      "block_metrics": [
+        "body_fat_pct",
+        "fat_mass",
+        "fat_free_mass",
+        "visceral_fat_index",
+        "body_water",
+        "bone_mass",
+        "muscle_mass",
+        "segmental_muscle_mass"
+      ],
+      "reason": "Bioimpedance scales must not be used."
+    },
+    {
+      "condition": "pregnancy",
+      "block_metrics": [
+        "body_fat_pct",
+        "fat_mass",
+        "fat_free_mass",
+        "visceral_fat_index",
+        "body_water",
+        "bone_mass",
+        "muscle_mass",
+        "segmental_muscle_mass"
+      ],
+      "reason": "Bioimpedance not advised in pregnancy."
+    }
+  ],
+  "data_gaps": [
+    "sets, reps and load",
+    "waist circumference",
+    "blood glucose and lipids",
+    "pain and injury scores",
+    "progress photos",
+    "medication and diagnoses (from client intake form)"
+  ],
+  "client_profile_inputs": [
+    "age",
+    "sex",
+    "height_m",
+    "goals",
+    "max_hr_or_hrr",
+    "medical_clearance",
+    "contraindications",
+    "injury_restrictions",
+    "pregnancy_status"
+  ]
+}
