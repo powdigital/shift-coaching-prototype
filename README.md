@@ -1,3 +1,20 @@
+# Shift Coaching (prototype)
+
+> **Prototype with dummy data.** This is a design and engineering prototype for a personal-trainer coaching dashboard. Every client, reading, chart and report in it is fictional sample data. It is not a live product, and none of its thresholds or reports are clinically validated.
+
+Self-contained coaching intelligence prototype: client overview, session planning, progress monitor, injuries and client notes. No framework or build tooling beyond Node.
+
+## Run
+
+Open `index.html` in a browser. To rebuild and test:
+
+```bash
+npm run build
+npm test
+```
+
+Commit history was reconstructed from the dates the files were last saved.
+
 ## Shared usability and motion foundations
 
 This pass adds source/ui.js and source/ui.css: native motion, focus restoration,
